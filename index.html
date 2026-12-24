@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101713">
+    <meta name="description" content="Snake Challenges : un Snake avec des objectifs, des obstacles et des niveaux.">
+    <title>Snake Challenges</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="src/game.js" type="module"></script>
+  </head>
+  <body>
+    <main class="page">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="Snake Challenges, accueil">
+          <span class="brand-icon" aria-hidden="true">S</span>
+          <span>snake<span class="brand-accent">/</span>challenges</span>
+        </a>
+        <span class="offline-label"><span class="status-dot"></span>SANS BACKEND</span>
+      </header>
+
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">ARCADE · SANS SERVEUR</p>
+        <h1 id="page-title">Un serpent. <span>Des défis.</span></h1>
+        <p class="intro-copy">Attrape les pommes, évite les obstacles et termine chaque niveau.</p>
+      </section>
+
+      <section class="game-layout" aria-label="Jeu Snake Challenges">
+        <div class="game-column">
+          <div class="stats" aria-label="Statistiques de la partie">
+            <div class="stat-card">
+              <span class="stat-label">SCORE</span>
+              <strong id="score">000</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">MEILLEUR</span>
+              <strong id="best-score">000</strong>
+            </div>
+            <div class="stat-card stat-level">
+              <span class="stat-label">NIVEAU</span>
+              <strong id="level-number">01 <span>/ 03</span></strong>
+            </div>
+          </div>
+
+          <div class="board-frame">
+            <canvas id="game-board" width="600" height="480" aria-label="Plateau de jeu Snake"></canvas>
+            <div class="game-overlay" id="game-overlay">
+              <div class="overlay-card" role="status" aria-live="polite">
+                <span class="overlay-mark" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square" id="overlay-icon"></i></span>
+                <p class="overlay-kicker" id="overlay-kicker">PRÊT·E À JOUER ?</p>
+                <h2 id="overlay-title">À toi de jouer.</h2>
+                <p class="overlay-copy" id="overlay-copy">Ramasse 4 pommes pour passer le niveau.</p>
+                <button class="primary-button" id="main-action" type="button">Lancer la partie <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="game-controls">
+            <p class="keyboard-hint"><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd> ou <kbd>Z</kbd><kbd>Q</kbd><kbd>S</kbd><kbd>D</kbd> <span>pour bouger</span></p>
+            <button class="pause-button" id="pause-button" type="button" aria-label="Mettre en pause" disabled><i class="fa-solid fa-pause" aria-hidden="true"></i> Pause</button>
+          </div>
+          <div class="mobile-controls" aria-label="Commandes tactiles">
+            <button class="direction-button up" data-direction="up" aria-label="Aller en haut"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+            <button class="direction-button left" data-direction="left" aria-label="Aller à gauche"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>
+            <button class="direction-button down" data-direction="down" aria-label="Aller en bas"><i class="fa-solid fa-arrow-down" aria-hidden="true"></i></button>
+            <button class="direction-button right" data-direction="right" aria-label="Aller à droite"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+          </div>
+        </div>
+
+        <aside class="sidebar">
+          <section class="info-card objective-card">
+            <div class="card-heading">
+              <span class="card-icon" aria-hidden="true"><i class="fa-solid fa-bullseye"></i></span>
+              <span class="card-label">MISSION ACTUELLE</span>
+            </div>
+            <h2 id="mission-title">La première récolte</h2>
+            <p id="mission-description">Ramasse 4 pommes sans te mordre la queue.</p>
+            <div class="progress-label">
+              <span>Progression</span>
+              <strong id="progress-count">0 / 4</strong>
+            </div>
+            <div class="progress-track" role="progressbar" aria-label="Progression de l'objectif" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" id="progress-track">
+              <span id="progress-bar"></span>
+            </div>
+          </section>
+
+          <section class="info-card">
+            <div class="card-heading">
+              <span class="card-icon obstacle-icon" aria-hidden="true"><i class="fa-solid fa-triangle-exclamation"></i></span>
+              <span class="card-label">À SURVEILLER</span>
+            </div>
+            <p class="tip-copy" id="level-tip">Quelques blocs se sont glissés dans l'arène. Garde tes distances !</p>
+          </section>
+
+          <section class="info-card level-card">
+            <div class="card-heading">
+              <span class="card-icon" aria-hidden="true"><i class="fa-solid fa-route"></i></span>
+              <span class="card-label">PARCOURS</span>
+            </div>
+            <ol class="level-list" id="level-list">
+              <li class="is-current"><span class="level-indicator">01</span><span>Première récolte</span><span class="level-state">EN COURS</span></li>
+              <li><span class="level-indicator">02</span><span>Couloir étroit</span></li>
+              <li><span class="level-indicator">03</span><span>Le grand détour</span></li>
+            </ol>
+          </section>
+
+          <p class="save-note"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> Ton meilleur score est gardé sur cet appareil.</p>
+        </aside>
+      </section>
+
+      <footer class="footer">
+        <span>Fait pour le plaisir de jouer.</span>
+        <span>Snake Challenges <span class="footer-dot">·</span> 2026</span>
+      </footer>
+    </main>
+  </body>
+</html>
