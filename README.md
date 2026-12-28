@@ -19,12 +19,12 @@ Puis visite <http://localhost:8000>. Il est aussi publiable tel quel avec GitHub
 - `Échap` : mettre en pause.
 - Écran tactile : balayer le plateau ou utiliser les boutons directionnels.
 
-## Défis inclus
+## Modes de jeu
 
-- 3 niveaux avec objectifs, obstacles et vitesse croissante.
-- Le serpent grandit à chaque pomme ; toucher un mur, un obstacle ou son corps termine la partie.
-- Le score augmente de 10 points par pomme.
-- Le meilleur score est conservé dans le stockage local du navigateur.
+- **Infini** : une carte vide sans obstacles ni fin de niveau. Une nouvelle pomme apparaît après chaque pomme mangée.
+- **Aventure** : 3 niveaux avec objectifs, obstacles et vitesse croissante.
+- Dans les deux modes, le serpent grandit à chaque pomme. Toucher un mur ou son corps termine la partie.
+- Le compteur affiche les pommes mangées, et le record est conservé séparément pour chaque mode sur cet appareil.
 
 ## Personnaliser
 
